@@ -42,6 +42,72 @@ foreach (var u in users)
 Console.WriteLine();
 
 
+LinkedList<int> list = new LinkedList<int>();
+for(int i = 0; i < 10; i++)
+    list.AddFirst(random.Next(0, 99));
+
+foreach(var u in list)
+    Console.Write($"{u} ");
+Console.WriteLine();
+
+//Console.Write("Input key: ");
+//int key = Int32.Parse(Console.ReadLine());
+
+//var node = list.Find(key);
+
+//list.AddBefore(node, 200);
+//list.AddAfter(node, 300);
+//list.Remove(node);
+
+//foreach (var u in list)
+//    Console.Write($"{u} ");
+//Console.WriteLine();
+
+LinkedList<User> usersList = new LinkedList<User>();
+
+usersList.AddFirst(new User() { Name = "Jimmy", Age = 28 });
+usersList.AddFirst(new User() { Name = "Sammy", Age = 33 });
+usersList.AddFirst(new User() { Name = "Bobby", Age = 23 });
+
+foreach(var u in usersList)
+    Console.WriteLine(u);
+Console.WriteLine();
+
+//var userNode = usersList.Find(new User() { Name = "Jimmy", Age = 28 });
+var userNode = usersList.First(u => u.Name == "Jimmy");
+
+if(userNode is not null)
+    usersList.Remove(userNode);
+
+foreach (var u in usersList)
+    Console.WriteLine(u);
+Console.WriteLine();
+
+
+Dictionary<int, string> regions = new Dictionary<int, string>();
+
+regions.Add(38, "Inrkuts");
+regions.Add(23, "Krasnoyarsk");
+regions.Add(71, "Tula");
+regions.Add(51, "Murmansk");
+
+foreach(var r in regions)
+    Console.WriteLine($"{r.Key} => {r.Value}");
+Console.WriteLine();
+
+var regNode = regions.First(r => r.Key == 71);
+
+//regions.Remove(71);
+regions.ContainsKey(regNode.Key);
+regions.ContainsValue("Tula");
+
+HashSet<int> set = new HashSet<int>();
+for(int i = 0; i < 10; i++)
+    set.Add(random.Next(0, 99));
+
+foreach(var s in set)
+    Console.Write($"{s} ");
+Console.WriteLine();
 
 class User
 {
